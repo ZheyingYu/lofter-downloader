@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把喜欢的 LOFTER 作者文章选成一本 EPUB。">
+  <title>LOFTER 作者合集</title>
+  <link rel="stylesheet" href="/assets/collection.css">
+  <script src="/assets/collection.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>LOFTER 作者合集</h1>
+      <p>找到喜欢的作者，把想读的文章存成一本 EPUB。</p>
+    </header>
+
+    <form id="author-form" class="panel">
+      <label for="author-id">作者 ID</label>
+      <div class="author-row">
+        <input id="author-id" required maxlength="180" spellcheck="false"
+               autocapitalize="none" autocomplete="off" placeholder="作者 ID、主页用户名或链接">
+        <button class="primary" id="load" type="submit">加载文章</button>
+      </div>
+      <p class="hint">在 LOFTER 打开作者主页，复制网址即可。</p>
+    </form>
+
+    <section id="progress-panel" class="panel" hidden aria-labelledby="progress-text">
+      <p id="progress-text" role="status"></p>
+      <progress id="progress" aria-label="处理进度"></progress>
+    </section>
+    <p id="error" class="notice" role="alert" hidden></p>
+
+    <section id="articles" class="panel" hidden aria-labelledby="author-name">
+      <header class="list-header">
+        <h2 id="author-name"></h2>
+        <p id="article-count" class="hint"></p>
+      </header>
+      <div id="filters">
+        <div class="filter-row">
+          <label>搜索标题
+            <input id="search" type="search" placeholder="输入关键词">
+          </label>
+          <label>发布时间
+            <select id="order">
+              <option value="new">最新在前</option>
+              <option value="old">最早在前</option>
+            </select>
+          </label>
+        </div>
+        <div class="selection-actions">
+          <button type="button" id="select-all">全选全部文章</button>
+          <button type="button" id="select-visible">全选筛选结果</button>
+          <button type="button" id="clear-selection">清空选择</button>
+        </div>
+      </div>
+      <p id="empty" class="hint" hidden></p>
+      <ul id="article-list"></ul>
+      <footer id="selection-footer">
+        <p id="selected-count" aria-live="polite"></p>
+        <button type="button" id="export" class="primary" disabled>下载 EPUB 合集</button>
+      </footer>
+    </section>
+
+    <section id="result" class="panel" hidden aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1">EPUB 已生成</h2>
+      <p id="result-text"></p>
+      <details id="failed" hidden>
+        <summary>查看未能下载的文章</summary>
+        <ul id="failed-list"></ul>
+      </details>
+      <a class="primary download" id="download">保存 EPUB</a>
+    </section>
+  </main>
+
+  <dialog id="login" aria-labelledby="login-title">
+    <form method="dialog" class="dialog-close">
+      <button aria-label="关闭扫码窗口">关闭</button>
+    </form>
+    <h2 id="login-title">登录 LOFTER</h2>
+    <p>请在打开的 LOFTER 官方窗口完成登录。登录成功后会自动继续。</p>
+    <p id="login-status" role="status"></p>
+    <button type="button" id="retry-login">重新打开登录窗口</button>
+  </dialog>
+</body>
+</html>
